@@ -15,6 +15,7 @@
    ║  summary  : النبذة (اكتب \n للانتقال إلى سطر جديد)                 ║
    ║  videoUrl : أي رابط فيديو: YouTube وVimeo وDrive وMP4 وغيرها، أو "" ║
    ║  linkUrl  : أي رابط: موقع أو ملف أو بريد أو هاتف، أو ""            ║
+   ║  videoLabel: نص زر الفيديو (اختياري)، وعند غيابه يظهر النص المعتاد   ║
    ║  category : "issue" إصدار التراخيص  |  "modify" تعديل وتغيير       ║
    ║  color    : "emerald" | "amber" | "violet" | "blue" (للوائح فقط)  ║
    ║  icon     : ship, route, fish, sailboat, users, file-pen, anchor, ║
@@ -27,8 +28,7 @@ const siteConfig = {
   /* بصمة كلمة مرور التعديل (وليست الكلمة نفسها). لتغييرها: افتح أدوات المطور Console،
      واكتب portalHash("الكلمة الجديدة") ثم ألصق الناتج هنا */
   editPasswordHash: "751b965bad363f418d0e6896:035dc9bf7f4f6d525ec98814c1528223807bfa2f77d972dc59c5aabe8dd92329",
-  allowEditing: false         // أزرار الإضافة والتعديل والتنزيل. مع false تختفي عن الزوار،
-                             // ويمكنك إظهارها بفتح الصفحة مع ‎#edit في آخر الرابط
+  allowEditing: true         // زر القفل في الشريط العلوي، ومنه يُفتح التعديل بكلمة المرور. مع false يختفي القفل
 };
 
 /* أرقام زر «اتصل بنا» في الشريط العلوي: أضف سطراً لكل شخص */
@@ -69,11 +69,11 @@ const servicesData = [
 /* 2) اللوائح التنظيمية والأدلة */
 const regulationsData = [
   { title: "لائحة الرسوم", color: "emerald", icon: "receipt-text",
-    summary: "نبذة عن اللائحة سيتم إضافتها لاحقاً...",
-    videoUrl: "", linkUrl: "" },
+    summary: "رسوم خدمات التراخيص الملاحية",
+    videoUrl: "https://cdn.myimgs.org/images/62833/Screenshot2026-10-19204726.png", linkUrl: "", videoLabel: "لائحة الرسوم" },
   { title: "لائحة تنظيم عمل السفن", color: "amber", icon: "scale",
     summary: "نبذة عن اللائحة سيتم إضافتها لاحقاً...",
-    videoUrl: "", linkUrl: "" }
+    videoUrl: "https://qanoon.om/p/2026/mtcit20260030/", linkUrl: "", videoLabel: "لائحة تنظيم عمل السفن الاجنبية" }
 ];
 /*DATA-END*/
 /* ═══════════════════ نهاية منطقة التعديل ═══════════════════ */
@@ -283,6 +283,8 @@ dialog::backdrop{background:rgba(2,12,24,.5);-webkit-backdrop-filter:blur(5px);b
 .field textarea{min-height:104px;resize:vertical;display:block}
 .field ::placeholder{color:#a9c0d2;opacity:1}
 .field [aria-invalid=true]{border-color:#ff9c90!important}
+.field .check{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:600;font-size:.95rem;cursor:pointer}
+.field .check input{width:20px;height:20px;flex:none;padding:0;margin:0;accent-color:var(--gold)}
 .err{color:#ffb4ab;font-size:.92rem;margin-top:5px}
 .err:empty{display:none}
 .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -504,7 +506,7 @@ body:not(.unlocked) .needs-pass{display:none}
   </div>
   <p id="dSummary"></p>
   <div class="dlg-actions">
-    <button class="btn btn-gold" id="watchBtn" type="button"><svg class="ico" data-icon="play" aria-hidden="true"></svg>شاهد الفيديو التوضيحي</button>
+    <button class="btn btn-gold" id="watchBtn" type="button"><svg class="ico" data-icon="play" aria-hidden="true"></svg><span>شاهد الفيديو التوضيحي</span></button>
     <a class="btn" id="linkBtn" target="_blank" rel="noopener" hidden=""><svg class="ico" data-icon="external-link" aria-hidden="true"></svg><span></span></a>
     <!-- في وضع التعديل فقط -->
     <button class="btn" id="editBtn" type="button" hidden=""><svg class="ico" data-icon="pencil" aria-hidden="true"></svg>تعديل البطاقة والروابط</button>
@@ -533,6 +535,9 @@ body:not(.unlocked) .needs-pass{display:none}
     <textarea id="fSummary" name="summary" maxlength="1500" placeholder="نبذة عن اللائحة سيتم إضافتها لاحقاً..."></textarea></div>
   <div class="field"><label for="fVideo">رابط الفيديو <small>(اختياري، أي منصة أو ملف أو كود تضمين)</small></label>
     <input id="fVideo" name="videoUrl" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..." aria-describedby="eVideo"><div class="err" id="eVideo" role="alert"></div></div>
+  <div class="field"><label for="fLabel">نص زر الفيديو</label>
+    <input id="fLabel" name="videoLabel" maxlength="40" autocomplete="off" placeholder="شاهد الفيديو التوضيحي">
+    <label class="check"><input type="checkbox" name="applyAll">تطبيق هذا النص على كل البطاقات</label></div>
   <div class="field"><label for="fLink">رابط البطاقة <small>(اختياري، موقع أو ملف أو بريد أو هاتف)</small></label>
     <input id="fLink" name="linkUrl" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://..." aria-describedby="eLink"><div class="err" id="eLink" role="alert"></div></div>
   <fieldset class="field" id="colorField"><legend>لون البطاقة</legend><div class="swatches">
@@ -625,13 +630,13 @@ function saveDraft() {
 }
 const SAVED = () => saveDraft() ? "حُفظ في هذا المتصفح. اضغط «تنزيل» لنشر التعديلات للجميع" : "تم التعديل، لكن المتصفح لا يسمح بحفظه. اضغط «تنزيل» قبل إغلاق الصفحة";
 
-/* تنزيل الصفحة وبداخلها البيانات الحالية، وأزرار التعديل فيها مخفية عن الزوار */
+/* تنزيل الصفحة وبداخلها البيانات الحالية، وتبدأ مقفلة عند الزوار */
 function buildPage() {
   const j = v => JSON.stringify(v ?? "").replace(/</g, "\\u003c");
   const list = (name, arr, key) => `const ${name} = [\n` + arr.map(x =>
-    `  { title: ${j(x.title)}, ${key}: ${j(x[key])}, icon: ${j(x.icon)},\n    summary: ${j(x.summary)},\n    videoUrl: ${j(x.videoUrl)}, linkUrl: ${j(x.linkUrl)} }`).join(",\n") + "\n];\n";
+    `  { title: ${j(x.title)}, ${key}: ${j(x[key])}, icon: ${j(x.icon)},\n    summary: ${j(x.summary)},\n    videoUrl: ${j(x.videoUrl)}, linkUrl: ${j(x.linkUrl)}${x.videoLabel ? `, videoLabel: ${j(x.videoLabel)}` : ""} }`).join(",\n") + "\n];\n";
   const a = SRC.indexOf("/*DATA-" + "START*/"), b = SRC.indexOf("/*DATA-" + "END*/");
-  return SRC.slice(0, a).replace("allowEditing: true", "allowEditing: false") + "/*DATA-" + "START*/\n/* 1) خدمات التراخيص الملاحية */\n" + list("servicesData", servicesData, "category") +
+  return SRC.slice(0, a) + "/*DATA-" + "START*/\n/* 1) خدمات التراخيص الملاحية */\n" + list("servicesData", servicesData, "category") +
     "\n/* 2) اللوائح التنظيمية والأدلة */\n" + list("regulationsData", regulationsData, "color") + SRC.slice(b);
 }
 function downloadPage() {
@@ -639,7 +644,7 @@ function downloadPage() {
   const url = URL.createObjectURL(new Blob([buildPage()], { type: "text/html" }));
   Object.assign(document.createElement("a"), { href: url, download: "foreign-vessels-portal.html" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-  toast("نُزّلت نسخة النشر. لتعديلها لاحقاً أضف #edit إلى آخر رابطها");
+  toast("نُزّلت نسخة النشر. لتعديلها لاحقاً اضغط القفل في أعلاها");
 }
 
 /* ---------- العرض ---------- */
@@ -696,12 +701,14 @@ function linkLabel(item) {
   return regulationsData.includes(item) ? "فتح اللائحة" : "الانتقال إلى الخدمة";
 }
 
+const VIDEO_LABEL = "شاهد الفيديو التوضيحي", videoLabel = item => item.videoLabel || VIDEO_LABEL;
+
 function cardHTML(item, i, reg) {
   return `<article class="card ${reg ? "reg" : ""}" style="--i:${i}" ${reg ? `data-color="${COLORS.includes(item.color) ? item.color : "blue"}"` : ""}>
     <div class="card-top"><span class="card-ico">${icon(item.icon)}</span><span class="tag">${reg ? REG_TAG : esc(CATEGORIES[item.category])}</span></div>
     <h3>${esc(item.title)}</h3><p>${esc(item.summary)}</p>
     <div class="card-foot"><button class="card-open" type="button" data-i="${i}" aria-label="عرض التفاصيل: ${esc(item.title)}">عرض التفاصيل ${icon("arrow-left")}</button>
-    <span class="quick">${item.videoUrl ? `<button class="x" type="button" data-play="${i}" title="شاهد الفيديو" aria-label="شاهد فيديو ${esc(item.title)}">${icon("play")}</button>` : ""}${parseLink(item.linkUrl) ? `<a class="x" href="${esc(parseLink(item.linkUrl))}" target="_blank" rel="noopener" title="${linkLabel(item)}" aria-label="${linkLabel(item)}: ${esc(item.title)}">${icon("external-link")}</a>` : ""}</span></div>
+    <span class="quick">${item.videoUrl ? `<button class="x" type="button" data-play="${i}" title="${esc(videoLabel(item))}" aria-label="${esc(videoLabel(item))}: ${esc(item.title)}">${icon("play")}</button>` : ""}${parseLink(item.linkUrl) ? `<a class="x" href="${esc(parseLink(item.linkUrl))}" target="_blank" rel="noopener" title="${linkLabel(item)}" aria-label="${linkLabel(item)}: ${esc(item.title)}">${icon("external-link")}</a>` : ""}</span></div>
   </article>`;
 }
 function renderKpis() {
@@ -763,11 +770,12 @@ function openDetail(item, reg) {
   $("#dTag").textContent = reg ? REG_TAG : CATEGORIES[item.category] || "";
   $("#dTitle").textContent = item.title;
   $("#dSummary").textContent = item.summary;
+  $("#watchBtn span").textContent = videoLabel(item);
   const href = parseLink(item.linkUrl);
   $("#linkBtn").hidden = !href;
   if (href) { $("#linkBtn").href = href; $("#linkBtn span").textContent = linkLabel(item); }
-  $("#editBtn").hidden = !editing;
-  $("#delBtn").hidden = !editing || !reg;
+  $("#editBtn").hidden = !unlocked;
+  $("#delBtn").hidden = !unlocked || !reg;
   resetDelete();
   if (!detail.open) openModal(detail);
 }
@@ -903,7 +911,7 @@ $("#watchBtn").addEventListener("click", () => {
     openBtn(v.watch, "مشاهدة في " + v.site);
   } else if (v.type === "none") {
     videoMessage("video-off", "لم يُضف رابط الفيديو بعد", "سيتوفر الفيديو التوضيحي هنا فور إضافته. يمكنك التواصل معنا عبر بيانات المساعدة أسفل الصفحة.");
-    if (editing) {
+    if (unlocked) {
       const b = Object.assign(document.createElement("button"), { type: "button", className: "btn btn-gold", textContent: "إضافة رابط الفيديو" });
       b.style.marginTop = "18px";
       b.onclick = () => { video.close(); openForm(current, "Video"); };
@@ -951,6 +959,7 @@ function withPassword(action) {
 function setLock(open) {
   unlocked = open;
   document.body.classList.toggle("unlocked", open);
+  $("#addBtn").hidden = !open;
   dispatchEvent(new Event("resize")); // إعادة ضبط العدسة بعد تغيّر عرض الشريط
   const label = open ? "قفل التعديل" : "فتح التعديل بكلمة المرور";
   Object.assign($("#lockBtn"), { innerHTML: icon(open ? "lock-open" : "lock"), title: label, ariaLabel: label });
@@ -964,7 +973,7 @@ $("#eyeBtn").addEventListener("click", () => { showPass(fPass.type === "password
 fPass.addEventListener("input", () => setErr("Pass"));
 $("#lockBtn").hidden = !editing; setLock(false);
 $("#lockBtn").addEventListener("click", () => {
-  if (unlocked) { setLock(false); toast("أُقفل التعديل"); } else withPassword(() => toast("فُتح التعديل"));
+  if (unlocked) { setLock(false); toast("أُقفل التعديل"); } else withPassword(() => toast("فُتح التعديل. افتح أي بطاقة لتعديلها"));
 });
 $("#passForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -985,7 +994,6 @@ passModal.addEventListener("close", () => { pending = null; fPass.value = ""; })
 /* ---------- نموذج الإضافة والتعديل ---------- */
 const form = $("#addForm"), FIELDS = ["Title", "Video", "Link"];
 let editItem = null; // null = إضافة لائحة جديدة
-$("#addBtn").hidden = !editing;
 $("#addBtn").addEventListener("click", () => openForm(null));
 $("#editBtn").addEventListener("click", () => openForm(current));
 function openForm(item, focus = "Title") {
@@ -995,7 +1003,7 @@ function openForm(item, focus = "Title") {
   $("#aTitle").textContent = item ? "تعديل البطاقة والروابط" : "إضافة بطاقة لائحة جديدة";
   $("#fSubmit").textContent = item ? "حفظ التعديلات" : "إضافة البطاقة";
   $("#colorField").hidden = !!item && !regulationsData.includes(item);
-  if (item) ["title", "summary", "videoUrl", "linkUrl", ...(item.color ? ["color"] : [])].forEach(k => { form.elements[k].value = item[k] || ""; });
+  if (item) ["title", "summary", "videoUrl", "linkUrl", "videoLabel", ...(item.color ? ["color"] : [])].forEach(k => { form.elements[k].value = item[k] || ""; });
   openModal(add); $("#f" + focus).focus();
 }
 function setErr(f, msg = "") { $("#e" + f).textContent = msg; $("#f" + f).setAttribute("aria-invalid", !!msg); }
@@ -1011,6 +1019,9 @@ form.addEventListener("submit", e => {
   if (bad) return $("#f" + bad).focus();
   d.linkUrl = parseLink(d.linkUrl);
   d.videoUrl = cleanUrl(d.videoUrl);
+  if (d.videoLabel === VIDEO_LABEL) d.videoLabel = "";
+  if (d.applyAll) [...servicesData, ...regulationsData].forEach(x => { x.videoLabel = d.videoLabel; });
+  delete d.applyAll;
   const reg = !editItem || regulationsData.includes(editItem);
   if (!reg) delete d.color;
   d.summary ||= `نبذة عن ${reg ? "اللائحة" : "الخدمة"} سيتم إضافتها لاحقاً...`;

@@ -50,8 +50,8 @@ const servicesData = [
     summary: "نبذة عن الخدمة سيتم إضافتها لاحقاً...",
     videoUrl: "", linkUrl: "" },
   { title: "السياحية للكروز", category: "issue", icon: "sailboat",
-    summary: "نبذة عن الخدمة سيتم إضافتها لاحقاً...",
-    videoUrl: "", linkUrl: "" },
+    summary: "يُمنح هذا الترخيص الملاحي، وفقاً لأحكام لائحة تنظيم عمل السفن في المياه العمانية، للسفن السياحية (سفن الكروز) القادمة إلى سلطنة عمان لأغراض تقديم الخدمات والأنشطة السياحية، وتُستوفى عنه الرسوم المقررة بواقع خمسين (50) ريالاً عمانياً عن كل رحلة.",
+    videoUrl: "https://player.cloudinary.com/embed/?cloud_name=gzw9twu4&public_id=copy_8ED0DF7F-2122-416C-9191-5025BF305A02", linkUrl: "" },
   { title: "تغيير عدد الطاقم", category: "modify", icon: "users",
     summary: "نبذة عن الخدمة سيتم إضافتها لاحقاً...",
     videoUrl: "", linkUrl: "" },
@@ -526,20 +526,20 @@ body:not(.unlocked) .needs-pass{display:none}
 </div></dialog>
 
 <!-- ═════════ نموذج إضافة بطاقة أو تعديلها ═════════ -->
-<dialog id="addModal" aria-labelledby="aTitle"><form class="dlg" id="addForm" novalidate="">
+<dialog id="addModal" aria-labelledby="aTitle"><form class="dlg" id="addForm" novalidate="" __gcruniqueid="1">
   <div class="dlg-head"><h2 id="aTitle">إضافة بطاقة لائحة جديدة</h2>
     <button class="x" type="button" data-close="" aria-label="إغلاق"><svg class="ico" data-icon="x" aria-hidden="true"></svg></button></div>
   <div class="field"><label for="fTitle">العنوان</label>
-    <input id="fTitle" name="title" maxlength="90" autocomplete="off" aria-describedby="eTitle"><div class="err" id="eTitle" role="alert"></div></div>
+    <input id="fTitle" name="title" maxlength="90" autocomplete="off" aria-describedby="eTitle" __gcruniqueid="2"><div class="err" id="eTitle" role="alert"></div></div>
   <div class="field"><label for="fSummary">النبذة <small>(اختياري)</small></label>
-    <textarea id="fSummary" name="summary" maxlength="1500" placeholder="نبذة عن اللائحة سيتم إضافتها لاحقاً..."></textarea></div>
+    <textarea id="fSummary" name="summary" maxlength="1500" placeholder="نبذة عن اللائحة سيتم إضافتها لاحقاً..." __gcruniqueid="3"></textarea></div>
   <div class="field"><label for="fVideo">رابط الفيديو <small>(اختياري، أي منصة أو ملف أو كود تضمين)</small></label>
-    <input id="fVideo" name="videoUrl" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..." aria-describedby="eVideo"><div class="err" id="eVideo" role="alert"></div></div>
+    <input id="fVideo" name="videoUrl" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..." aria-describedby="eVideo" __gcruniqueid="4"><div class="err" id="eVideo" role="alert"></div></div>
   <div class="field"><label for="fLabel">نص زر الفيديو</label>
-    <input id="fLabel" name="videoLabel" maxlength="40" autocomplete="off" placeholder="شاهد الفيديو التوضيحي">
+    <input id="fLabel" name="videoLabel" maxlength="40" autocomplete="off" placeholder="شاهد الفيديو التوضيحي" __gcruniqueid="5">
     <label class="check"><input type="checkbox" name="applyAll">تطبيق هذا النص على كل البطاقات</label></div>
   <div class="field"><label for="fLink">رابط البطاقة <small>(اختياري، موقع أو ملف أو بريد أو هاتف)</small></label>
-    <input id="fLink" name="linkUrl" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://..." aria-describedby="eLink"><div class="err" id="eLink" role="alert"></div></div>
+    <input id="fLink" name="linkUrl" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://..." aria-describedby="eLink" __gcruniqueid="6"><div class="err" id="eLink" role="alert"></div></div>
   <fieldset class="field" id="colorField"><legend>لون البطاقة</legend><div class="swatches">
     <label data-color="emerald"><input type="radio" name="color" value="emerald">زمردي</label>
     <label data-color="amber"><input type="radio" name="color" value="amber">كهرماني</label>
@@ -549,11 +549,11 @@ body:not(.unlocked) .needs-pass{display:none}
 </form></dialog>
 
 <!-- ═════════ كلمة مرور التعديل ═════════ -->
-<dialog id="passModal" aria-labelledby="pTitle"><form class="dlg" id="passForm" novalidate="">
+<dialog id="passModal" aria-labelledby="pTitle"><form class="dlg" id="passForm" novalidate="" __gcruniqueid="7">
   <div class="dlg-head"><div class="dlg-title"><span class="card-ico"><svg class="ico" data-icon="lock" aria-hidden="true"></svg></span><h2 id="pTitle">كلمة مرور التعديل</h2></div>
     <button class="x" type="button" data-close="" aria-label="إغلاق"><svg class="ico" data-icon="x" aria-hidden="true"></svg></button></div>
   <div class="field"><label for="fPass">أدخل كلمة المرور لإضافة الروابط وتعديل البطاقات</label>
-    <div class="pw"><input id="fPass" type="password" dir="ltr" autocomplete="current-password" aria-describedby="ePass">
+    <div class="pw"><input id="fPass" type="password" dir="ltr" autocomplete="current-password" aria-describedby="ePass" __gcruniqueid="8">
       <button class="x" id="eyeBtn" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg class="ico" data-icon="eye" aria-hidden="true"></svg></button></div>
     <div class="err" id="ePass" role="alert"></div></div>
   <div class="dlg-actions"><button class="btn btn-gold" type="submit">دخول</button><button class="btn" type="button" data-close="">إلغاء</button></div>

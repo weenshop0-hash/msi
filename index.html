@@ -624,6 +624,19 @@ function applyTheme(mode) {
 }
 applyTheme((() => { try { return localStorage.getItem("mtcit-portal-theme"); } catch { return null; } })());
 </script>
+<style>
+/* زر بوابة عمان البحرية */
+.hero-actions .btn-oman{flex-basis:100%;width:fit-content;max-width:100%;min-height:68px;padding:10px 24px;gap:14px;border-radius:16px;border:2px solid #f0d79f;background:linear-gradient(135deg,#1b3f8f,#0b6fb8);color:#fff;font-weight:800;text-decoration:none;white-space:normal;animation:omanPulse 2s infinite}
+.hero-actions .btn-oman:hover{background:linear-gradient(135deg,#0b6fb8,#1b3f8f);border-color:#fff;transform:translateY(-2px)}
+.hero-actions .btn-oman:focus-visible{outline:3px solid #d4a64a;outline-offset:4px}
+.btn-oman b{display:block;font-size:1.2rem;line-height:1.5}
+.btn-oman small{display:block;font-size:.92rem;color:#ffe3a3;line-height:1.5}
+.btn-oman svg{width:36px;height:36px;flex:none;animation:omanTap 1.4s ease-in-out infinite}
+@media(min-width:700px){.hero-actions .btn-oman{flex-basis:auto;min-width:320px;margin-inline-end:100%}}
+@keyframes omanPulse{0%{box-shadow:0 0 0 0 rgba(212,166,74,.7)}70%{box-shadow:0 0 0 14px rgba(212,166,74,0)}100%{box-shadow:0 0 0 0 rgba(212,166,74,0)}}
+@keyframes omanTap{50%{transform:scale(.82)}}
+@media(prefers-reduced-motion:reduce){.hero-actions .btn-oman,.btn-oman svg{animation:none}}
+</style>
 </head>
 
 <body>
@@ -668,6 +681,11 @@ applyTheme((() => { try { return localStorage.getItem("mtcit-portal-theme"); } c
       <h1>بوابة الخدمات البحرية <span>للسفن الأجنبية</span></h1>
       <p>دليلك إلى التراخيص الملاحية للسفن الأجنبية العاملة في البحر العُماني: إصدار الترخيص، وتعديل بياناته، واللوائح المنظّمة له، مع شرح مرئي لكل خدمة.</p>
       <div class="hero-actions">
+        <!-- زر بوابة عمان البحرية -->
+        <a class="btn btn-oman" href="https://omanmaritime.mtcit.gov.om/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6M5.1 8 2.2 7.2M6 12l-2 2M7.2 2.2 8 5.1M9.04 9.69a.5.5 0 0 1 .65-.65l11 4.5a.5.5 0 0 1-.07.95l-4.35 1.04a1 1 0 0 0-.74.74l-1.04 4.35a.5.5 0 0 1-.95.07z"/></svg>
+          <span><b>بوابة عمان البحرية</b><small>اضغط هنا للدخول إلى المنصة</small></span>
+        </a>
         <a class="btn btn-gold" href="#services">استعرض الخدمات</a>
         <a class="btn" href="#regulations">اللوائح والأدلة</a>
         <button class="btn btn-thiqa" id="thiqaBtn" type="button"><svg class="ico" data-icon="thiqa" aria-hidden="true"></svg>تفعيل ثقة</button>
